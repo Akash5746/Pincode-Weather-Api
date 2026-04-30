@@ -27,7 +27,6 @@ npm install
 
 ### 2. Configure Environment
 ```bash
-cp .env.example .env
 # Edit .env and add your OpenWeatherMap API key
 ```
 Get a free key at https://openweathermap.org/api
@@ -106,20 +105,3 @@ Request (pincode, date)
 ```
 
 > **Note on historical dates:** OpenWeatherMap's free tier only provides current weather data. For historical dates (e.g. `2020-10-15`), the API fetches current weather and caches it against the requested date. Upgrade to One Call API 3.0 for true historical data.
-
-## Project Structure
-```
-WeatherInfo/
-├── src/
-│   ├── config/       # DB + Swagger config
-│   ├── models/       # Sequelize models (Pincode, WeatherRecord)
-│   ├── services/     # geocodingService, weatherService (caching logic)
-│   ├── controllers/  # Input validation + orchestration
-│   ├── routes/       # Express routes + Swagger JSDoc
-│   └── middleware/   # Error handler
-├── tests/
-│   ├── unit/         # Service-level tests (mocked DB + axios)
-│   └── integration/  # Full API tests (in-memory SQLite, mocked axios)
-├── .env.example
-└── server.js
-```
